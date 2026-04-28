@@ -1,0 +1,64 @@
+---
+const faqs = [
+  {
+    q: '相談だけでも大丈夫ですか？',
+    a: 'もちろんです。「何から始めればいいか分からない」というご相談も歓迎しています。ご相談・お見積りはすべて無料です。'
+  },
+  {
+    q: '完成までどのくらいかかりますか？',
+    a: 'プランによりますが、ライトプランで約3〜4週間、スタンダードで約1〜2ヶ月、プレミアムで2〜3ヶ月が目安です。お急ぎの場合もご相談ください。'
+  },
+  {
+    q: '原稿や写真がないのですが…',
+    a: '大丈夫です。ヒアリングをもとに原稿のたたき台を作成したり、必要に応じて撮影手配もご相談いただけます（プレミアム）。'
+  },
+  {
+    q: 'ドメインやサーバーは自分で用意するのですか？',
+    a: 'こちらで取得・設定まで代行できます。年間の運用費は月額1,100円〜（税込）で、ご請求書を毎年お送りします。'
+  },
+  {
+    q: '公開後、自分で更新できますか？',
+    a: 'スタンダード以上のプランでは、お知らせ更新機能をご用意しています。スマホからでも編集可能です。文字や画像の差し替えサポートも承ります。'
+  }
+];
+---
+<section class="faq alt" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>よくあるご質問</h2>
+    </div>
+    <div class="faq-list">
+      {faqs.map(f => (
+        <details class="faq-item">
+          <summary><span class="q">Q.</span> {f.q}</summary>
+          <div class="answer"><span class="a">A.</span><p>{f.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.75rem; }
+  .faq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    padding: 1rem 1.25rem;
+  }
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item .q { color: var(--accent); font-weight: 800; }
+  .faq-item .a { color: var(--accent-2); font-weight: 800; margin-right: 0.5rem; }
+  .answer { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border); display: flex; gap: 0.25rem; }
+  .answer p { margin: 0; font-size: 0.95rem; color: #4d453d; }
+</style>

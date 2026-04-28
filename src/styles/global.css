@@ -1,0 +1,103 @@
+:root {
+  --bg: #fdf8f3;
+  --bg-2: #f5ebe0;
+  --text: #3a342e;
+  --muted: #8a7f76;
+  --accent: #c97b5a;
+  --accent-hover: #b56a4b;
+  --accent-2: #6b8e6b;
+  --card: #ffffff;
+  --border: #ead9c7;
+  --shadow: 0 8px 24px rgba(122, 88, 60, 0.08);
+  --radius: 18px;
+  --radius-sm: 10px;
+  --max: 1080px;
+  --font: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', 'Meiryo', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3 { line-height: 1.4; letter-spacing: 0.02em; }
+h2 { font-size: 1.75rem; margin: 0 0 0.5rem; }
+h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+p { margin: 0 0 1rem; }
+
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+section {
+  padding: 4.5rem 0;
+}
+
+section.alt {
+  background: var(--bg-2);
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.section-head .eyebrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--accent-2);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.5rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.95rem 1.75rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+}
+.btn:hover { background: var(--accent-hover); text-decoration: none; transform: translateY(-1px); }
+.btn.outline {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+.btn.outline:hover { background: var(--accent); color: #fff; }
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+}
+
+.grid { display: grid; gap: 1.25rem; }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 760px) {
+  h2 { font-size: 1.5rem; }
+  section { padding: 3rem 0; }
+  .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; }
+}

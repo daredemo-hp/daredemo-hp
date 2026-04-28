@@ -1,0 +1,203 @@
+---
+---
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-banner" aria-hidden="true">
+      <img src="/images/contact-bg.png" alt="" loading="lazy" />
+    </div>
+    <div class="section-head">
+      <span class="eyebrow">CONTACT</span>
+      <h2>お問い合わせ</h2>
+      <p>「ちょっと聞いてみたい」だけでも大歓迎です。<br />通常2営業日以内にご返信いたします。</p>
+    </div>
+
+    <form id="contact-form" class="card form" novalidate>
+      <div class="row">
+        <label>
+          <span>お名前 <em>必須</em></span>
+          <input type="text" name="name" required autocomplete="name" />
+        </label>
+        <label>
+          <span>会社名・屋号</span>
+          <input type="text" name="company" autocomplete="organization" />
+        </label>
+      </div>
+
+      <div class="row">
+        <label>
+          <span>メールアドレス <em>必須</em></span>
+          <input type="email" name="email" required autocomplete="email" />
+        </label>
+        <label>
+          <span>電話番号（任意）</span>
+          <input type="tel" name="tel" autocomplete="tel" />
+        </label>
+      </div>
+
+      <label class="full">
+        <span>お問い合わせ内容 <em>必須</em></span>
+        <textarea name="message" rows="6" required placeholder="例）会社案内のホームページを作りたいと考えています。料金感を教えてください。"></textarea>
+      </label>
+
+      <!-- ハニーポット (bot対策) -->
+      <div class="honeypot" aria-hidden="true">
+        <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" name="consent" required />
+        <span><a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します <em>必須</em></span>
+      </label>
+
+      <div class="actions">
+        <button type="submit" class="btn">送信する</button>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact-banner {
+    max-width: 760px;
+    margin: 0 auto 2rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .contact-banner img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+  .form {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  label.full { width: 100%; }
+  label em {
+    background: var(--accent);
+    color: #fff;
+    font-style: normal;
+    font-size: 0.7rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    margin-left: 0.5rem;
+    font-weight: 700;
+  }
+  input[type="text"], input[type="email"], input[type="tel"], textarea {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+    font-family: inherit;
+    font-size: 1rem;
+    background: #fff;
+    color: var(--text);
+    transition: border-color 0.15s;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(201, 123, 90, 0.15);
+  }
+  .check {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+  }
+  .check input { transform: scale(1.2); }
+  .honeypot { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .status { margin: 0; font-size: 0.9rem; color: var(--muted); }
+  .status.error { color: #c0392b; }
+  .status.success { color: var(--accent-2); }
+  button[disabled] { opacity: 0.6; cursor: not-allowed; }
+
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+  if (form && status) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      status.className = 'status';
+
+      // バリデーション
+      const data = new FormData(form);
+      const payload = {
+        name: String(data.get('name') || '').trim(),
+        company: String(data.get('company') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        tel: String(data.get('tel') || '').trim(),
+        message: String(data.get('message') || '').trim(),
+        consent: data.get('consent') === 'on',
+        website: String(data.get('website') || '')
+      };
+
+      if (!payload.name || !payload.email || !payload.message) {
+        status.textContent = '必須項目をご入力ください。';
+        status.classList.add('error');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+        status.textContent = 'メールアドレスの形式をご確認ください。';
+        status.classList.add('error');
+        return;
+      }
+      if (!payload.consent) {
+        status.textContent = 'プライバシーポリシーへの同意が必要です。';
+        status.classList.add('error');
+        return;
+      }
+
+      const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      submitBtn.disabled = true;
+      status.textContent = '送信中…';
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.ok) {
+          window.location.href = '/thanks';
+        } else {
+          throw new Error(json.error || '送信に失敗しました');
+        }
+      } catch (err) {
+        status.textContent = (err as Error).message + ' しばらくしてから再度お試しください。';
+        status.classList.add('error');
+        submitBtn.disabled = false;
+      }
+    });
+  }
+</script>

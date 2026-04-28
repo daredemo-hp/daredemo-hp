@@ -1,0 +1,98 @@
+---
+const plans = [
+  {
+    name: 'ライト',
+    desc: 'まずは小さく始めたい方へ',
+    price: '110,000',
+    unit: '円〜（税込）',
+    features: ['1ページ完結のサイト', 'スマホ対応', 'お問い合わせフォーム', '公開サポート'],
+    featured: false
+  },
+  {
+    name: 'スタンダード',
+    desc: '会社・お店の顔として',
+    price: '275,000',
+    unit: '円〜（税込）',
+    features: ['5ページ前後（会社案内・サービス・お問い合わせ等）', 'スマホ対応', 'お知らせ更新機能', '公開後3ヶ月サポート'],
+    featured: true
+  },
+  {
+    name: 'プレミアム',
+    desc: 'こだわって作りたい方へ',
+    price: '550,000',
+    unit: '円〜（税込）',
+    features: ['10ページ以上のオリジナル設計', '撮影・原稿サポート', 'ブログ・採用ページ', '公開後6ヶ月サポート'],
+    featured: false
+  }
+];
+---
+<section class="pricing alt" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">PRICING</span>
+      <h2>料金プラン</h2>
+      <p>すべて税込み価格・追加費用なしの明朗会計。<br />年間運用費（サーバー・ドメイン）は別途、月額1,100円〜。</p>
+    </div>
+    <div class="grid cols-3">
+      {plans.map(p => (
+        <div class={`card plan ${p.featured ? 'featured' : ''}`}>
+          {p.featured && <span class="badge">おすすめ</span>}
+          <h3>{p.name}</h3>
+          <p class="desc">{p.desc}</p>
+          <p class="price"><span class="num">{p.price}</span><span class="unit">{p.unit}</span></p>
+          <ul>
+            {p.features.map(f => <li>{f}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .plan { position: relative; display: flex; flex-direction: column; }
+  .plan.featured {
+    border: 2px solid var(--accent);
+    transform: translateY(-6px);
+  }
+  .badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #fff;
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .plan h3 { color: var(--accent); margin-top: 0.25rem; }
+  .desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
+  .price { margin: 0.5rem 0 1rem; }
+  .price .num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .price .unit { font-size: 0.9rem; color: var(--muted); margin-left: 0.25rem; }
+  .plan ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+  .plan li {
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    border-bottom: 1px dashed var(--border);
+    position: relative;
+  }
+  .plan li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent-2);
+    font-weight: 800;
+  }
+  .plan li:last-child { border-bottom: none; }
+</style>

@@ -1,0 +1,155 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post }
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const fmt = (d: Date) =>
+  `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+
+// Article 構造化データ
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.publishDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.publishDate).toISOString(),
+  author: { '@type': 'Organization', name: 'ぬくもりWeb' }
+};
+---
+<Base
+  title={`${post.data.title}｜ぬくもりWeb`}
+  description={post.data.description}
+>
+  <article class="post-page">
+    <div class="container inner">
+      <a href="/blog" class="back">← コラム一覧に戻る</a>
+
+      <header class="post-header">
+        <div class="meta">
+          <time datetime={post.data.publishDate.toISOString()}>{fmt(post.data.publishDate)}</time>
+          <div class="tags">
+            {post.data.tags.map(t => <span class="tag">{t}</span>)}
+          </div>
+        </div>
+        <h1>{post.data.title}</h1>
+        <p class="lead">{post.data.description}</p>
+      </header>
+
+      <div class="content">
+        <Content />
+      </div>
+
+      <div class="cta-box">
+        <h2>ホームページの相談、してみませんか？</h2>
+        <p>ご相談・お見積りはすべて無料です。お気軽にどうぞ。</p>
+        <a href="/#contact" class="btn">お問い合わせはこちら</a>
+      </div>
+
+      <a href="/blog" class="back bottom">← コラム一覧に戻る</a>
+    </div>
+  </article>
+
+  <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} slot="head" />
+
+  <style>
+    .post-page { padding: 3rem 0 5rem; }
+    .inner { max-width: 760px; }
+    .back {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+    .back.bottom { margin-top: 2.5rem; }
+    .meta {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .meta time { color: var(--muted); font-size: 0.9rem; }
+    .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .tag {
+      background: var(--bg-2);
+      color: var(--accent-2);
+      font-size: 0.75rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+    }
+    h1 { font-size: 2rem; line-height: 1.4; margin: 0 0 1rem; }
+    .lead {
+      color: #4d453d;
+      font-size: 1.05rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg-2);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 2rem;
+    }
+    .content :global(h2) {
+      font-size: 1.4rem;
+      margin: 2.5rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed var(--border);
+      color: var(--accent);
+    }
+    .content :global(h3) {
+      font-size: 1.15rem;
+      margin: 1.75rem 0 0.75rem;
+    }
+    .content :global(p) { line-height: 1.9; }
+    .content :global(ul), .content :global(ol) {
+      padding-left: 1.5rem;
+      line-height: 1.9;
+    }
+    .content :global(li) { margin-bottom: 0.4rem; }
+    .content :global(blockquote) {
+      border-left: 4px solid var(--accent-2);
+      padding: 0.5rem 1rem;
+      margin: 1.5rem 0;
+      color: var(--muted);
+      background: var(--bg-2);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .content :global(strong) {
+      background: linear-gradient(transparent 60%, rgba(201, 123, 90, 0.25) 60%);
+      padding: 0 0.1em;
+    }
+    .content :global(a) {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .cta-box {
+      margin-top: 3rem;
+      padding: 2rem;
+      background: var(--bg-2);
+      border-radius: var(--radius);
+      text-align: center;
+    }
+    .cta-box h2 {
+      font-size: 1.2rem;
+      margin: 0 0 0.5rem;
+      color: var(--accent);
+      border: none;
+      padding: 0;
+    }
+    .cta-box p { margin-bottom: 1.25rem; }
+  </style>
+</Base>

@@ -1,0 +1,32 @@
+---
+const problems = [
+  { icon: '🌱', title: 'お店や会社のことを、ちゃんと知ってもらえない', body: '名刺やチラシだけだと、どんな雰囲気のお店か伝わりにくい。検索しても何も出てこない…。' },
+  { icon: '📨', title: 'お問い合わせが、電話とFAXばかり', body: 'お客様もメールやフォームで連絡したい時代。受け皿がないと機会を逃しているかも。' },
+  { icon: '🪴', title: 'ホームページは難しそうで、後回しに', body: '専門用語ばかりでわからない、費用も不安。気がつけば何年も先延ばし…。' },
+  { icon: '🌼', title: '採用・求人にもつながる場所が欲しい', body: '求人媒体だけでは伝えきれない、会社の人柄やこだわりを発信できる場所を。' }
+];
+---
+<section class="problems alt" id="problems">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">YOUR VOICE</span>
+      <h2>こんなお悩み、ありませんか？</h2>
+      <p>ひとつでも当てはまったら、私たちにお話を聞かせてください。</p>
+    </div>
+    <div class="grid cols-4">
+      {problems.map(p => (
+        <div class="card problem">
+          <div class="icon" aria-hidden="true">{p.icon}</div>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .problem .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .problem h3 { font-size: 1.05rem; }
+  .problem p { font-size: 0.95rem; color: #4d453d; margin: 0; }
+</style>

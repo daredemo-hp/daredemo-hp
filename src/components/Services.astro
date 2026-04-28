@@ -1,0 +1,71 @@
+---
+const services = [
+  {
+    title: 'コーポレートサイト',
+    image: '/images/service-corporate.png',
+    alt: '明るいオフィスで談笑する3人のビジネスパーソン',
+    body: '会社のことを丁寧に伝える、信頼の土台になるホームページ。事業内容・実績・採用情報まで、必要なページを一式で。',
+    points: ['会社概要・事業紹介', '実績・お知らせ', 'スマホ完全対応']
+  },
+  {
+    title: '店舗・サロンサイト',
+    image: '/images/service-shop.png',
+    alt: '木のぬくもりがある小さなカフェの店内',
+    body: 'お店の雰囲気や、こだわりが伝わるサイト。地図・営業時間・メニューなど、お客様が知りたい情報をひと目で。',
+    points: ['Googleマップ連携', 'メニュー・料金表', 'お問い合わせフォーム']
+  },
+  {
+    title: 'ランディングページ',
+    image: '/images/service-lp.png',
+    alt: 'スマートフォンと装飾的な葉と星のイラスト',
+    body: '商品・サービスの魅力をぎゅっと一枚にまとめた1ページサイト。キャンペーンや広告のリンク先に最適です。',
+    points: ['一枚完結のデザイン', '広告との相性◎', 'スピード公開']
+  }
+];
+---
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">SERVICES</span>
+      <h2>提供サービス</h2>
+      <p>目的や規模に合わせて、3つのプランをご用意しています。</p>
+    </div>
+    <div class="grid cols-3">
+      {services.map(s => (
+        <div class="card service">
+          <img src={s.image} alt={s.alt} class="service-img" loading="lazy" />
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+          <ul>
+            {s.points.map(pt => <li>{pt}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .service { display: flex; flex-direction: column; padding-top: 1rem; }
+  .service-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+    background: var(--bg-2);
+  }
+  .service h3 {
+    color: var(--accent);
+    border-bottom: 2px dashed var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .service ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.95rem;
+    color: #4d453d;
+  }
+  .service li { margin-bottom: 0.25rem; }
+</style>

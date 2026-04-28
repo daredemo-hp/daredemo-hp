@@ -1,0 +1,46 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="brand">◆ ぬくもりWeb</p>
+      <p class="addr">中小企業・個人事業主のためのホームページ制作</p>
+    </div>
+    <nav>
+      <a href="/#services">サービス</a>
+      <a href="/#pricing">料金</a>
+      <a href="/blog">コラム</a>
+      <a href="/#contact">お問い合わせ</a>
+      <a href="/privacy">プライバシーポリシー</a>
+    </nav>
+  </div>
+  <p class="copy">© {year} ぬくもりWeb. All rights reserved.</p>
+</footer>
+
+<style>
+  .site-footer {
+    background: #2f2a25;
+    color: #f5ebe0;
+    padding: 3rem 0 1.5rem;
+    margin-top: 2rem;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 0 1.25rem;
+  }
+  .brand { font-size: 1.1rem; font-weight: 800; margin: 0 0 0.25rem; color: #fff; }
+  .addr { color: #c9bfb6; font-size: 0.9rem; margin: 0; }
+  nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  nav a { color: #f5ebe0; font-size: 0.9rem; }
+  nav a:hover { color: var(--accent); }
+  .copy {
+    text-align: center;
+    color: #8a7f76;
+    font-size: 0.8rem;
+    margin: 2rem 0 0;
+  }
+</style>
