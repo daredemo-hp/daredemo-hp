@@ -1,0 +1,73 @@
+---
+const industries = [
+  { icon: '🏗️', name: '建設業・工務店', rate: '約3割', body: '腕には自信があるのに、お仕事の魅力をお客さまに伝える場所がない…そんな声をよく伺います。' },
+  { icon: '📦', name: '卸売業・問屋', rate: '約2〜3割', body: '取引先以外の新しいご縁を増やしたい時、ホームページが大きな力になります。' },
+  { icon: '🏠', name: '不動産業', rate: '約3割', body: '物件情報や地域の魅力を、自分の言葉で伝えられるホームページがおすすめです。' },
+  { icon: '🔧', name: '製造業・町工場', rate: '約4割', body: 'こだわりの技術や商品を、写真と文字で丁寧にご紹介できます。' },
+  { icon: '🌾', name: '農家・漁師', rate: '低い', body: '直販・産地直送・体験ツアーなど、お客さまとの直接の出会いの場として。' },
+  { icon: '✂️', name: '理容・美容・整体', rate: '中程度', body: 'お店の雰囲気・施術メニュー・スタッフ紹介で、初めてのお客さまの不安を解消。' }
+];
+---
+<section class="target alt" id="target">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">こんな業種の方が多くご依頼くださいます</span>
+      <h2>ホームページを持っていない方が、<br />実はとても多い業種があります</h2>
+      <p>下の表は、業種別にホームページを持っている中小企業の割合です。<br />同じ業種の方が「自分も作ってみよう」と一歩踏み出されています。</p>
+    </div>
+
+    <div class="grid cols-3">
+      {industries.map(i => (
+        <div class="card industry">
+          <div class="icon" aria-hidden="true">{i.icon}</div>
+          <h3>{i.name}</h3>
+          <p class="rate">ホームページ保有率 <strong>{i.rate}</strong></p>
+          <p>{i.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <p class="note">
+      ※ 出典：総務省「通信利用動向調査」、中小企業庁の各種調査をもとに作成しています。<br />
+      数字は中小企業全体の平均値で、お客さまの規模・地域によっては異なります。
+    </p>
+  </div>
+</section>
+
+<style>
+  .target { padding: 4.5rem 0; }
+  .industry .icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .industry h3 {
+    font-size: 1.05rem;
+    color: var(--accent);
+    margin: 0 0 0.5rem;
+  }
+  .industry .rate {
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: #fff6ec;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    display: inline-block;
+    margin-bottom: 0.75rem;
+  }
+  .industry .rate strong {
+    color: var(--accent);
+    font-size: 0.95rem;
+  }
+  .industry p {
+    font-size: 0.95rem;
+    color: #4d453d;
+    margin: 0;
+  }
+  .note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 2rem;
+    line-height: 1.7;
+  }
+</style>

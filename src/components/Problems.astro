@@ -1,22 +1,22 @@
 ---
 const problems = [
-  { icon: '🌱', title: 'お店や会社のことを、ちゃんと知ってもらえない', body: '名刺やチラシだけだと、どんな雰囲気のお店か伝わりにくい。検索しても何も出てこない…。' },
-  { icon: '📨', title: 'お問い合わせが、電話とFAXばかり', body: 'お客様もメールやフォームで連絡したい時代。受け皿がないと機会を逃しているかも。' },
-  { icon: '🪴', title: 'ホームページは難しそうで、後回しに', body: '専門用語ばかりでわからない、費用も不安。気がつけば何年も先延ばし…。' },
-  { icon: '🌼', title: '採用・求人にもつながる場所が欲しい', body: '求人媒体だけでは伝えきれない、会社の人柄やこだわりを発信できる場所を。' }
+  { image: '/images/problem-1.png', title: 'お店や仕事のことを、ちゃんと知ってもらえない', body: '名刺やチラシだけだと、お店の雰囲気が伝わりにくい。検索しても何も出てこない…。' },
+  { image: '/images/problem-2.png', title: 'お問い合わせが、電話とFAXばかり', body: 'お客さまもメールで連絡したい時代。受け取る入口がないと、せっかくのお話が来ないかも。' },
+  { image: '/images/problem-3.png', title: 'ホームページは難しそうで、後回しに', body: '言葉も難しいし、費用も不安。気がつけば何年も先延ばしに…。' },
+  { image: '/images/problem-4.png', title: '若い職人さんを募集したい', body: '求人サイトだけでは伝えきれない、お店の人柄や仕事へのこだわりを発信できる場所を。' }
 ];
 ---
 <section class="problems alt" id="problems">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">YOUR VOICE</span>
+      <span class="eyebrow">よくあるお悩み</span>
       <h2>こんなお悩み、ありませんか？</h2>
-      <p>ひとつでも当てはまったら、私たちにお話を聞かせてください。</p>
+      <p>ひとつでも当てはまったら、わたしたちにお話を聞かせてください。</p>
     </div>
     <div class="grid cols-4">
       {problems.map(p => (
         <div class="card problem">
-          <div class="icon" aria-hidden="true">{p.icon}</div>
+          <img src={p.image} alt="" class="problem-img" loading="lazy" />
           <h3>{p.title}</h3>
           <p>{p.body}</p>
         </div>
@@ -26,7 +26,14 @@ const problems = [
 </section>
 
 <style>
-  .problem .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .problem-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.75rem;
+    background: var(--bg-2);
+  }
   .problem h3 { font-size: 1.05rem; }
   .problem p { font-size: 0.95rem; color: #4d453d; margin: 0; }
 </style>

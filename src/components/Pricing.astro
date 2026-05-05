@@ -1,27 +1,30 @@
 ---
 const plans = [
   {
-    name: 'ライト',
-    desc: 'まずは小さく始めたい方へ',
+    name: 'お試しプラン',
+    desc: 'まずは小さくはじめたい方へ',
+    image: '/images/plan-light.png',
     price: '110,000',
     unit: '円〜（税込）',
-    features: ['1ページ完結のサイト', 'スマホ対応', 'お問い合わせフォーム', '公開サポート'],
+    features: ['1枚にまとまったホームページ', 'スマホでもきれいに見える', 'お問い合わせフォーム', 'インターネットへの公開作業'],
     featured: false
   },
   {
-    name: 'スタンダード',
-    desc: '会社・お店の顔として',
+    name: 'おすすめプラン',
+    desc: 'お店・お仕事の顔として',
+    image: '/images/plan-recommend.png',
     price: '275,000',
     unit: '円〜（税込）',
-    features: ['5ページ前後（会社案内・サービス・お問い合わせ等）', 'スマホ対応', 'お知らせ更新機能', '公開後3ヶ月サポート'],
+    features: ['5ページくらい（ご紹介・お仕事・お問い合わせなど）', 'スマホでもきれいに見える', 'お知らせを自分で更新できる仕組み', '公開後3ヶ月のサポート'],
     featured: true
   },
   {
-    name: 'プレミアム',
-    desc: 'こだわって作りたい方へ',
+    name: 'まるごとおまかせプラン',
+    desc: 'じっくり作りたい方へ',
+    image: '/images/plan-premium.png',
     price: '550,000',
     unit: '円〜（税込）',
-    features: ['10ページ以上のオリジナル設計', '撮影・原稿サポート', 'ブログ・採用ページ', '公開後6ヶ月サポート'],
+    features: ['10ページ以上のオリジナル設計', '写真撮影や文章作りのお手伝い', 'お知らせ・求人ページ付き', '公開後6ヶ月のサポート'],
     featured: false
   }
 ];
@@ -29,14 +32,19 @@ const plans = [
 <section class="pricing alt" id="pricing">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">PRICING</span>
+      <span class="eyebrow">料金のご案内</span>
       <h2>料金プラン</h2>
-      <p>すべて税込み価格・追加費用なしの明朗会計。<br />年間運用費（サーバー・ドメイン）は別途、月額1,100円〜。</p>
+      <p>すべて税込み価格、追加料金なしの分かりやすい料金です。<br />ホームページを置いておく場所代（サーバー・ドメイン）は別途、月1,100円〜。</p>
     </div>
     <div class="grid cols-3">
       {plans.map(p => (
         <div class={`card plan ${p.featured ? 'featured' : ''}`}>
           {p.featured && <span class="badge">おすすめ</span>}
+          {p.image ? (
+            <img src={p.image} alt="" class="plan-img" loading="lazy" />
+          ) : (
+            <div class="plan-img placeholder" aria-hidden="true">🌷</div>
+          )}
           <h3>{p.name}</h3>
           <p class="desc">{p.desc}</p>
           <p class="price"><span class="num">{p.price}</span><span class="unit">{p.unit}</span></p>
@@ -51,6 +59,21 @@ const plans = [
 
 <style>
   .plan { position: relative; display: flex; flex-direction: column; }
+  .plan-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+    background: var(--bg-2);
+  }
+  .plan-img.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: linear-gradient(135deg, #fff6ec 0%, #f4d3bd 100%);
+  }
   .plan.featured {
     border: 2px solid var(--accent);
     transform: translateY(-6px);

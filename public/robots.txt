@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://example.pages.dev/sitemap.xml
+Sitemap: https://daredemo-hp.pages.dev/sitemap.xml

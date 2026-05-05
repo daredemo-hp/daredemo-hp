@@ -9,30 +9,35 @@ interface Props {
 }
 
 const {
-  title = 'ぬくもりWeb｜中小企業向けホームページ制作',
-  description = 'ホームページがない、まだ作っていない企業様へ。あたたかみのあるWebサイトを丁寧に作ります。お問い合わせはこちらから。',
+  title = '夢を届けるホームページ屋さん｜あなたの想いをホームページに',
+  description = 'ホームページをまだお持ちでない、職人さん・お店・個人事業主のみなさまへ。お話をじっくり伺いながら、あたたかみのあるホームページを丁寧にお作りします。',
   ogImage = '/images/hero.png'
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://example.pages.dev').toString();
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://daredemo-hp.pages.dev').toString();
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+
+// Google Search Console 所有権確認コード
+// Search Console の「HTMLタグ」確認方式で表示される content="..." の値を貼り付けてください。
+// 例: 'abcDEF123_yourCodeHere'
+const googleSiteVerification = '';
 
 // 構造化データ (Organization / LocalBusiness)
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: 'ぬくもりWeb',
-  description: '中小企業・個人事業主向けのホームページ制作サービス',
+  name: '夢を届けるホームページ屋さん',
+  description: '職人さん・お店・個人事業主向けのホームページ制作',
   url: siteUrl || canonicalUrl,
   image: ogImageUrl,
   priceRange: '¥110,000 - ¥550,000',
   areaServed: { '@type': 'Country', name: '日本' },
   serviceType: 'ホームページ制作',
   offers: [
-    { '@type': 'Offer', name: 'ライトプラン', price: '110000', priceCurrency: 'JPY' },
-    { '@type': 'Offer', name: 'スタンダードプラン', price: '275000', priceCurrency: 'JPY' },
-    { '@type': 'Offer', name: 'プレミアムプラン', price: '550000', priceCurrency: 'JPY' }
+    { '@type': 'Offer', name: 'お試しプラン', price: '110000', priceCurrency: 'JPY' },
+    { '@type': 'Offer', name: 'おすすめプラン', price: '275000', priceCurrency: 'JPY' },
+    { '@type': 'Offer', name: 'まるごとおまかせプラン', price: '550000', priceCurrency: 'JPY' }
   ]
 };
 ---
@@ -43,6 +48,9 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
+    {googleSiteVerification && (
+      <meta name="google-site-verification" content={googleSiteVerification} />
+    )}
     <title>{title}</title>
     <meta name="description" content={description} />
 
@@ -68,15 +76,15 @@ const jsonLd = {
     <header class="site-header">
       <div class="container header-inner">
         <a href="/" class="brand">
-          <span class="logo-mark">◆</span>
-          <span>ぬくもりWeb</span>
+          <img src="/images/logo.png" alt="" class="logo-img" />
+          <span>夢を届けるホームページ屋さん</span>
         </a>
         <nav>
-          <a href="/#services">サービス</a>
+          <a href="/#services">できること</a>
           <a href="/#pricing">料金</a>
           <a href="/#flow">流れ</a>
           <a href="/#faq">よくある質問</a>
-          <a href="/blog">コラム</a>
+          <a href="/blog">読みもの</a>
           <a href="/#contact" class="btn btn-sm">お問い合わせ</a>
         </nav>
       </div>
@@ -109,10 +117,15 @@ const jsonLd = {
         gap: 0.5rem;
         font-weight: 800;
         color: var(--text);
-        font-size: 1.1rem;
+        font-size: 1.05rem;
         text-decoration: none;
       }
-      .logo-mark { color: var(--accent); }
+      .logo-img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
       nav { display: flex; gap: 1.25rem; align-items: center; }
       nav a { color: var(--text); font-size: 0.95rem; font-weight: 500; }
       nav a:hover { color: var(--accent); text-decoration: none; }

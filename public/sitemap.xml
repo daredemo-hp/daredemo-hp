@@ -1,37 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://example.pages.dev/</loc>
+    <loc>https://daredemo-hp.pages.dev/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://example.pages.dev/blog</loc>
+    <loc>https://daredemo-hp.pages.dev/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://example.pages.dev/blog/why-website-matters</loc>
+    <loc>https://daredemo-hp.pages.dev/blog/why-website-matters</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.pages.dev/blog/3-reasons-for-sole-proprietors</loc>
+    <loc>https://daredemo-hp.pages.dev/blog/3-reasons-for-sole-proprietors</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.pages.dev/blog/5-checkpoints-to-avoid-failure</loc>
+    <loc>https://daredemo-hp.pages.dev/blog/5-checkpoints-to-avoid-failure</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.pages.dev/privacy</loc>
+    <loc>https://daredemo-hp.pages.dev/blog/website-and-sns</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daredemo-hp.pages.dev/blog/website-cost-guide</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://daredemo-hp.pages.dev/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://example.pages.dev/thanks</loc>
+    <loc>https://daredemo-hp.pages.dev/thanks</loc>
     <changefreq>yearly</changefreq>
     <priority>0.1</priority>
   </url>

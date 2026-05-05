@@ -1,0 +1,77 @@
+---
+---
+<section class="profile" id="profile">
+  <div class="container profile-inner">
+    <div class="profile-img-wrap">
+      <img src="/images/profile.png" alt="制作者の似顔絵" class="profile-img" />
+    </div>
+    <div class="profile-text">
+      <span class="eyebrow">作る人のご紹介</span>
+      <h2>はじめまして</h2>
+      <p class="lead">
+        わたしたちは、ホームページ作りを通して<br />
+        <strong>あなたの想いを形にするお手伝い</strong>をしています。
+      </p>
+      <p>
+        パソコンが苦手な方、ホームページなんて自分には縁がないと思っていた方こそ、
+        ぜひ一度お話を聞かせてください。
+      </p>
+      <p>
+        専門用語は使いません。お話を聞きながら、その場で「こんな感じはどうですか？」と画面をお見せして、ご一緒に形を作っていきます。
+      </p>
+      <p>
+        「ホームページをきっかけに、もっと素敵なお客さまに出会えますように」<br />
+        そんな夢を、ホームページに込めてお届けします。
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .profile { padding: 5rem 0; }
+  .profile-inner {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .profile-img-wrap {
+    display: flex;
+    justify-content: center;
+  }
+  .profile-img {
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: var(--shadow);
+    border: 4px solid #fff;
+  }
+  .profile-text .eyebrow {
+    color: var(--accent-2);
+    letter-spacing: 0.2em;
+    font-size: 0.85rem;
+  }
+  .profile-text h2 {
+    font-size: 1.75rem;
+    margin: 0.5rem 0 1rem;
+  }
+  .profile-text .lead {
+    font-size: 1.05rem;
+    color: #4d453d;
+  }
+  .profile-text p {
+    line-height: 1.9;
+    color: #4d453d;
+  }
+
+  @media (max-width: 760px) {
+    .profile-inner {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .profile-img { max-width: 200px; }
+    .profile-text { text-align: center; }
+  }
+</style>
